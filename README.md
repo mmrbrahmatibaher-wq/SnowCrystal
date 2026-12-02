@@ -10,7 +10,7 @@
   <img alt="Windows 10/11" src="https://img.shields.io/badge/Windows-10%20%7C%2011-0078D6?logo=windows&logoColor=white">
   <img alt=".NET 8" src="https://img.shields.io/badge/.NET-8.0-512BD4?logo=dotnet&logoColor=white">
   <img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-green">
-  <img alt="Version 2.0.0" src="https://img.shields.io/badge/version-2.0.0-c0392b">
+  <img alt="Version 2.0.1" src="https://img.shields.io/badge/version-2.0.1-c0392b">
   <img alt="Christmas" src="https://img.shields.io/badge/%F0%9F%8E%84-Merry%20Christmas-2e7d32">
 </p>
 
@@ -39,9 +39,13 @@
 - [Credits](#-credits)
 - [License](#-license)
 
+## 🆕 What's new in 2.0.1
+
+- 🎶 **Gramophone stays in charge:** if a song is playing on the vinyl player, Santa's arrival (on his own or with *Call Santa*) no longer stops, pauses, ducks or fades it. The song keeps going at normal volume until you stop it or it ends. Santa still flies; his own song and ho-ho-ho wait until the player is free. If you start the player while Santa is singing, his song still fades out as before.
+
 ## 🆕 What's new in 2.0
 
-- 🎅 **Santa always sings:** his chosen song now plays on every visit (called or automatic). A song already playing in the player fades out first.
+- 🎅 **Santa sings on visits:** his chosen song plays when he arrives (called or automatic) if the gramophone is not already playing.
 - 🔊 **Steady volume:** with *Play song to the end* on, the volume stays the same from start to end. Santa's song now starts on the beat drop, so it no longer goes quiet and then loud as he leaves.
 - 🐧 **Three penguins** that waddle smoothly and only slide downhill.
 - 🎄 **Three Christmas trees** of different sizes, each with twinkling, draggable baubles (the widget or tray can add up to 5).
@@ -144,7 +148,7 @@ When the snow gets deep, a tracked snowplow can come and clear it. You can also 
 
 ## 📦 Download and install
 
-**Download the official app** from the [latest release](https://github.com/mmrbrahmatibaher-wq/SnowCrystal/releases/latest): get `SnowCrystal.exe` and run it. No installation and no .NET runtime needed (self-contained).
+**Download the official app** from the [latest release](https://github.com/OWNER/SnowCrystal/releases/latest): get `SnowCrystal.exe` and run it. No installation and no .NET runtime needed (self-contained).
 
 > Windows SmartScreen may warn about an unsigned app: click **More info → Run anyway**.
 
@@ -171,7 +175,7 @@ The official release exe includes the two Christmas songs. Those files are not i
 
 Open it from the tray (**Christmas music**) or the *Santa & Music* tab. The disc spins while a song plays, the window colour follows the cover (red for Mariah Carey, black for Lady Gaga), and you can drag the timeline to seek.
 
-When Santa flies by, a song can fade in automatically: **“Christmas Tree” (Lady Gaga)** starts at 0:00 and **“All I Want for Christmas Is You” (Mariah Carey)** at 0:45.
+When Santa flies by and the gramophone is not already playing, a song can fade in automatically: **“Christmas Tree” (Lady Gaga)** and **“All I Want for Christmas Is You” (Mariah Carey)**. If a song is already playing on the player, it keeps going at normal volume until you stop it or it ends; Santa still flies, but his song and ho-ho-ho wait.
 
 <details>
 <summary><b>🛠️ Build from source</b></summary>

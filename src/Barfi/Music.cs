@@ -34,6 +34,11 @@ internal static class Music
     public static bool UserSession => _source == Src.Player;
     /// <summary>What the player window should show as "playing": Santa's song does not count (pressing Play then takes over with a crossfade).</summary>
     public static bool ShowsPlaying => IsPlaying && _source != Src.Santa;
+    /// <summary>True when the vinyl/gramophone player is playing or starting a song.
+    /// Santa must not take over, fade, duck or stop this playback.</summary>
+    public static bool PlayerOwnsPlayback =>
+        (_source == Src.Player && (IsPlaying || _awaitOpen))
+        || (_pending is { Santa: false });
     public static void Select(int index) { _index = ((index % Tracks.Length) + Tracks.Length) % Tracks.Length; Duration = TimeSpan.FromSeconds(Current.LengthSeconds); Changed?.Invoke(); }
     static bool _playToEnd;
     static bool _awaitOpen, _loaded;
@@ -99,6 +104,11 @@ internal static class Music
     /// <summary>Starts a song. If something else is audible it is faded out first (crossfade), then the new song fades in.</summary>
     public static void Play(int index, double startSeconds = 0, bool santa = false, bool playToEnd = false)
     {
+        if (santa && PlayerOwnsPlayback)
+        {
+            L("skip santa play: gramophone is playing");
+            return;
+        }
         var req = new PlayReq(((index % Tracks.Length) + Tracks.Length) % Tracks.Length, startSeconds, santa, playToEnd);
         try
         {
@@ -151,6 +161,11 @@ internal static class Music
 
     public static void PlaySanta(SantaSongChoice choice, bool playToEnd)
     {
+        if (PlayerOwnsPlayback)
+        {
+            L("skip santa song: gramophone is playing");
+            return;
+        }
         int i = choice switch
         {
             SantaSongChoice.ChristmasTree => 0,

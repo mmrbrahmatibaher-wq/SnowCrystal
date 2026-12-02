@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.Linq;
+using Barfi.Core.Fun;
 using Barfi.Core.Gfx;
 using Barfi.Core.Rug;
 using Barfi.Core.Settings;
@@ -315,7 +316,7 @@ internal sealed class Engine : IDisposable
         _overlayDirty = true; WakeLoop?.Invoke();
     }
 
-    bool _santaManual;   // the visit was asked for with the button: his song may take over from the player
+    bool _santaManual;   // the visit was asked for with the button (his song still yields to a playing gramophone)
 
     public void CallSanta()
     {
@@ -441,11 +442,12 @@ internal sealed class Engine : IDisposable
             if (santa.JingleRequested)
             {
                 santa.JingleRequested = false;
-                if (S.SantaJingle) Sound.Play(Sound.Fx.Jingle, force: true);
-                // Santa ALWAYS sings his song when he appears (called or automatic). Whatever is playing is faded out first.
-                // (v1.8/1.9 skipped it when a player song was on, or when his previous song was still running.)
-                Log.Write($"santa: appeared manual={_santaManual} music={S.SantaMusic} song={S.SantaSong} toEnd={S.SantaMusicPlayToEnd} src={Music.Source} playing={Music.IsPlaying}");
-                if (S.SantaMusic) { Music.PlaySanta(S.SantaSong, S.SantaMusicPlayToEnd); _musicOn = true; }
+                // If the gramophone is playing, leave it alone (no fade, duck, stop, or ho-ho-ho).
+                // Santa still flies; his song and jingle wait until the player is free.
+                bool playerOn = Music.PlayerOwnsPlayback;
+                if (SantaMusicPolicy.PlayJingle(playerOn, S.SantaJingle)) Sound.Play(Sound.Fx.Jingle, force: true);
+                Log.Write($"santa: appeared manual={_santaManual} music={S.SantaMusic} song={S.SantaSong} toEnd={S.SantaMusicPlayToEnd} src={Music.Source} playing={Music.IsPlaying} playerOn={playerOn}");
+                if (SantaMusicPolicy.PlaySantaSong(playerOn, S.SantaMusic)) { Music.PlaySanta(S.SantaSong, S.SantaMusicPlayToEnd); _musicOn = true; }
                 _santaManual = false;
             }
             if (Music.Source == Music.Src.Santa) Music.SantaFrame(santa.PassVolume, santa.Flying, S.SantaMusicPlayToEnd);

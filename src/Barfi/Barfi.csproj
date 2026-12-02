@@ -12,7 +12,7 @@
     <RootNamespace>Barfi</RootNamespace>
     <ApplicationManifest>app.manifest</ApplicationManifest>
     <ApplicationIcon>Assets\snowcrystal.ico</ApplicationIcon>
-    <Version>2.0.0</Version>
+    <Version>2.0.1</Version>
     <Product>Snow Crystal</Product>
     <Company>Mohammadmahdi Rahmati Baher</Company>
     <Description>Snow Crystal - desktop snow, lights and Persian rug</Description>
