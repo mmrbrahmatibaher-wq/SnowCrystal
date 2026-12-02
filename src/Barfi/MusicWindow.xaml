@@ -1,0 +1,120 @@
+<Window x:Class="Barfi.MusicWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Christmas Music" Width="680" Height="560" ResizeMode="CanMinimize"
+        WindowStartupLocation="CenterScreen" Icon="Assets/snowcrystal.ico"
+        Background="#FF0B0B0D" FontFamily="Segoe UI, Tahoma" UseLayoutRounding="True">
+  <Window.Resources>
+    <Style x:Key="RoundBtn" TargetType="Button">
+      <Setter Property="Width" Value="52"/><Setter Property="Height" Value="52"/>
+      <Setter Property="Margin" Value="0,0,18,0"/><Setter Property="Cursor" Value="Hand"/>
+      <Setter Property="Foreground" Value="White"/>
+      <Setter Property="Template"><Setter.Value>
+        <ControlTemplate TargetType="Button">
+          <Grid>
+            <Ellipse x:Name="Bg" Stroke="White" StrokeThickness="2" Fill="#01FFFFFF"/>
+            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+          </Grid>
+          <ControlTemplate.Triggers>
+            <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Bg" Property="Fill" Value="#22FFFFFF"/></Trigger>
+          </ControlTemplate.Triggers>
+        </ControlTemplate>
+      </Setter.Value></Setter>
+    </Style>
+    <Style x:Key="PlayBtnStyle" TargetType="Button" BasedOn="{StaticResource RoundBtn}">
+      <Setter Property="Template"><Setter.Value>
+        <ControlTemplate TargetType="Button">
+          <Grid>
+            <Ellipse x:Name="Bg" Fill="White"/>
+            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+          </Grid>
+          <ControlTemplate.Triggers>
+            <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Bg" Property="Fill" Value="#FFE8E8E8"/></Trigger>
+          </ControlTemplate.Triggers>
+        </ControlTemplate>
+      </Setter.Value></Setter>
+    </Style>
+    <Style x:Key="FillRB" TargetType="RepeatButton">
+      <Setter Property="Focusable" Value="False"/><Setter Property="IsTabStop" Value="False"/>
+      <Setter Property="Template"><Setter.Value>
+        <ControlTemplate TargetType="RepeatButton"><Grid Background="#01000000"><Border Height="3" CornerRadius="1.5" Background="White" VerticalAlignment="Center"/></Grid></ControlTemplate>
+      </Setter.Value></Setter>
+    </Style>
+    <Style x:Key="EmptyRB" TargetType="RepeatButton">
+      <Setter Property="Focusable" Value="False"/><Setter Property="IsTabStop" Value="False"/>
+      <Setter Property="Template"><Setter.Value>
+        <ControlTemplate TargetType="RepeatButton"><Grid Background="#01000000"/></ControlTemplate>
+      </Setter.Value></Setter>
+    </Style>
+    <Style x:Key="Knob" TargetType="Thumb">
+      <Setter Property="Template"><Setter.Value>
+        <ControlTemplate TargetType="Thumb"><Ellipse Width="15" Height="15" Fill="White"/></ControlTemplate>
+      </Setter.Value></Setter>
+    </Style>
+    <Style x:Key="TimeSlider" TargetType="Slider">
+      <Setter Property="Cursor" Value="Hand"/>
+      <Setter Property="Template"><Setter.Value>
+        <ControlTemplate TargetType="Slider">
+          <Grid Height="22" Background="#01000000">
+            <Border Height="3" CornerRadius="1.5" Background="#55FFFFFF" VerticalAlignment="Center"/>
+            <Track x:Name="PART_Track">
+              <Track.DecreaseRepeatButton><RepeatButton Command="Slider.DecreaseLarge" Style="{StaticResource FillRB}"/></Track.DecreaseRepeatButton>
+              <Track.IncreaseRepeatButton><RepeatButton Command="Slider.IncreaseLarge" Style="{StaticResource EmptyRB}"/></Track.IncreaseRepeatButton>
+              <Track.Thumb><Thumb Style="{StaticResource Knob}"/></Track.Thumb>
+            </Track>
+          </Grid>
+        </ControlTemplate>
+      </Setter.Value></Setter>
+    </Style>
+  </Window.Resources>
+  <Border x:Name="Panel" CornerRadius="26" Margin="10" Background="#FF3A1820" ClipToBounds="True">
+    <Canvas>
+      <!-- vinyl disc, partly behind the cover -->
+      <Grid Canvas.Left="226" Canvas.Top="20" Width="330" Height="330">
+        <Grid.Effect><DropShadowEffect BlurRadius="22" ShadowDepth="4" Opacity="0.5"/></Grid.Effect>
+        <Grid x:Name="Disc" RenderTransformOrigin="0.5,0.5">
+          <Grid.RenderTransform><RotateTransform x:Name="DiscRot"/></Grid.RenderTransform>
+          <Ellipse x:Name="DiscBase" Fill="#FF141416"/>
+          <Grid x:Name="Grooves" IsHitTestVisible="False"/>
+          <Ellipse Width="122" Height="122"><Ellipse.Fill><ImageBrush x:Name="LabelBrush" Stretch="UniformToFill"/></Ellipse.Fill></Ellipse>
+          <Ellipse Width="10" Height="10" Fill="#FF101010"/>
+        </Grid>
+        <Ellipse IsHitTestVisible="False">
+          <Ellipse.Fill>
+            <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+              <GradientStop Color="#38FFFFFF" Offset="0"/><GradientStop Color="#00FFFFFF" Offset="0.42"/>
+              <GradientStop Color="#00FFFFFF" Offset="0.62"/><GradientStop Color="#1EFFFFFF" Offset="1"/>
+            </LinearGradientBrush>
+          </Ellipse.Fill>
+        </Ellipse>
+      </Grid>
+      <!-- thin silver tonearm -->
+      <Canvas Width="660" Height="520" IsHitTestVisible="False">
+        <Canvas.RenderTransform><RotateTransform x:Name="ArmRot" CenterX="590" CenterY="40" Angle="-24"/></Canvas.RenderTransform>
+        <Line X1="590" Y1="40" X2="540" Y2="246" Stroke="#FFD9DDE3" StrokeThickness="4.5" StrokeStartLineCap="Round" StrokeEndLineCap="Round"/>
+        <Rectangle Canvas.Left="528" Canvas.Top="240" Width="22" Height="13" RadiusX="3" RadiusY="3" Fill="#FFC5CAD1"/>
+      </Canvas>
+      <Ellipse Canvas.Left="575" Canvas.Top="25" Width="30" Height="30" Fill="#FFB9BEC6" Stroke="#FFE9ECEF" StrokeThickness="2.5"/>
+      <!-- album cover -->
+      <Border Canvas.Left="26" Canvas.Top="34" Width="272" Height="272" CornerRadius="16" Background="#FF222222">
+        <Border.Effect><DropShadowEffect BlurRadius="26" ShadowDepth="6" Opacity="0.6"/></Border.Effect>
+        <Border CornerRadius="16"><Border.Background><ImageBrush x:Name="CoverBrush" Stretch="UniformToFill"/></Border.Background></Border>
+      </Border>
+      <TextBlock x:Name="SongTitle" Canvas.Left="26" Canvas.Top="318" Width="560" Foreground="White" FontSize="24" FontWeight="Bold" TextTrimming="CharacterEllipsis"/>
+      <TextBlock x:Name="SongArtist" Canvas.Left="26" Canvas.Top="350" Foreground="#CCFFFFFF" FontSize="14"/>
+      <Slider x:Name="Seek" Canvas.Left="26" Canvas.Top="376" Width="440" Minimum="0" Maximum="1" IsMoveToPointEnabled="True" Style="{StaticResource TimeSlider}"/>
+      <TextBlock x:Name="TimeText" Canvas.Left="26" Canvas.Top="400" Foreground="#DDFFFFFF" FontSize="12" Text="0:00 / 0:00"/>
+      <StackPanel Canvas.Left="26" Canvas.Top="428" Orientation="Horizontal">
+        <Button x:Name="PrevBtn" Style="{StaticResource RoundBtn}" ToolTip="Previous">
+          <Path Data="M14,0 L4,8 L14,16 Z M0,0 H3 V16 H0 Z" Fill="White"/>
+        </Button>
+        <Button x:Name="PlayBtn" Style="{StaticResource PlayBtnStyle}" ToolTip="Play / Pause">
+          <Path x:Name="PlayIcon" Data="M0,0 L14,8 L0,16 Z" Fill="#FF1E1E22" Margin="3,0,0,0"/>
+        </Button>
+        <Button x:Name="NextBtn" Style="{StaticResource RoundBtn}" ToolTip="Next">
+          <Path Data="M0,0 L10,8 L0,16 Z M11,0 H14 V16 H11 Z" Fill="White"/>
+        </Button>
+      </StackPanel>
+    </Canvas>
+  </Border>
+</Window>

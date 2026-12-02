@@ -1,0 +1,8 @@
+[
+ (2.4, 1.0, None, "3 weeks to Christmas and you found this", "👀"),
+ (2.2, 3.6, (0, 360, 660, 360), "Snow piles up on your taskbar + 3 Christmas trees", "🎄"),
+ (2.5, 7.2, (600, 340, 680, 380), "Roll snowballs and build a snowman", "⛄"),
+ (2.2, 12.6, (0, 400, 640, 320), "The snowplow clears the snow", "🚜"),
+ (3.0, 13.0, (420, 100, 580, 480), "Vinyl player: All I Want for Christmas", "🎶"),
+ (3.4, 16.0, None, "Call Santa anytime", "🎅"),
+]
