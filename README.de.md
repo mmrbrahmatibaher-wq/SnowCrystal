@@ -10,7 +10,7 @@
   <img alt="Windows 10/11" src="https://img.shields.io/badge/Windows-10%20%7C%2011-0078D6?logo=windows&logoColor=white">
   <img alt=".NET 8" src="https://img.shields.io/badge/.NET-8.0-512BD4?logo=dotnet&logoColor=white">
   <img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-green">
-  <img alt="Version 2.0.0" src="https://img.shields.io/badge/version-2.0.0-c0392b">
+  <img alt="Version 2.0.1" src="https://img.shields.io/badge/version-2.0.1-c0392b">
   <img alt="Christmas" src="https://img.shields.io/badge/%F0%9F%8E%84-Merry%20Christmas-2e7d32">
 </p>
 
@@ -39,9 +39,13 @@
 - [Credits](#-credits)
 - [Lizenz](#-lizenz)
 
+## 🆕 Neu in 2.0.1
+
+- 🎶 **Der Grammophon-Player hat Vorrang:** Läuft bereits ein Lied im Vinyl-Player, unterbricht Santas Ankunft (von selbst oder über *Santa rufen*) es nicht mehr — kein Stopp, keine Pause, kein Absenken und kein Ausblenden. Das Lied läuft in normaler Lautstärke weiter, bis Sie es stoppen oder es endet. Santa fliegt trotzdem; sein eigenes Lied und das Ho-Ho-Ho warten, bis der Player frei ist. Starten Sie den Player, während Santa singt, wird sein Lied wie bisher ausgeblendet.
+
 ## 🆕 Neu in 2.0
 
-- 🎅 **Santa singt immer:** Sein gewähltes Lied läuft bei jedem Besuch (gerufen oder automatisch). Ein laufendes Lied im Player wird vorher sanft ausgeblendet.
+- 🎅 **Santa singt bei Besuchen:** Sein gewähltes Lied läuft bei der Ankunft (gerufen oder automatisch), wenn der Grammophon-Player nicht bereits spielt.
 - 🔊 **Gleichbleibende Lautstärke:** Mit *Lied bis zum Ende spielen* bleibt die Lautstärke von Anfang bis Ende gleich. Santas Lied beginnt jetzt am Beat-Drop, wird beim Abflug also nicht erst leise und dann plötzlich laut.
 - 🐧 **Drei Pinguine**, die flüssig watscheln und nur bergab rutschen.
 - 🎄 **Drei Weihnachtsbäume** in verschiedenen Größen mit funkelnden, verschiebbaren Kugeln (über Widget oder Tray bis zu 5).
@@ -144,7 +148,7 @@ Wenn der Schnee tief genug ist, kann ein Raupen-Schneepflug ihn räumen. Du kann
 
 ## 📦 Download und Installation
 
-**Die offizielle App** steht im [aktuellen Release](https://github.com/mmrbrahmatibaher-wq/SnowCrystal/releases/latest) bereit: `SnowCrystal.exe` herunterladen und starten. Keine Installation, keine .NET-Runtime nötig (eigenständig).
+**Die offizielle App** steht im [aktuellen Release](https://github.com/OWNER/SnowCrystal/releases/latest) bereit: `SnowCrystal.exe` herunterladen und starten. Keine Installation, keine .NET-Runtime nötig (eigenständig).
 
 > Bei einer SmartScreen-Warnung: **Weitere Informationen → Trotzdem ausführen**.
 
@@ -171,7 +175,7 @@ Die offizielle Release-exe enthält die beiden Weihnachtslieder. Die Dateien sel
 
 Über das Tray-Menü (**Christmas music**) oder den Tab *Santa & Music*. Die Scheibe dreht sich beim Abspielen, die Fensterfarbe folgt dem Cover (rot für Mariah Carey, schwarz für Lady Gaga), und du kannst in der Zeitleiste spulen.
 
-Beim Vorbeiflug des Weihnachtsmanns kann ein Lied automatisch einblenden: **„Christmas Tree“ (Lady Gaga)** ab 0:00, **„All I Want for Christmas Is You“ (Mariah Carey)** ab 0:45.
+Wenn der Grammophon-Player nicht bereits spielt, kann beim Vorbeiflug ein Lied automatisch einblenden: **„Christmas Tree“ (Lady Gaga)** und **„All I Want for Christmas Is You“ (Mariah Carey)**. Läuft bereits ein Lied, bleibt es in normaler Lautstärke, bis Sie es stoppen oder es endet; Santa fliegt trotzdem, sein Lied und das Ho-Ho-Ho warten.
 
 <details>
 <summary><b>🛠️ Aus dem Quellcode bauen</b></summary>
