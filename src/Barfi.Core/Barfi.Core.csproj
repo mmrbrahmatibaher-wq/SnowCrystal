@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <RootNamespace>Barfi.Core</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="Assets\rug.rgba.z" LogicalName="Barfi.Core.rug.rgba.z" />
+    <EmbeddedResource Include="Assets\art.pak.z" LogicalName="Barfi.Core.art.pak.z" />
+  </ItemGroup>
+</Project>

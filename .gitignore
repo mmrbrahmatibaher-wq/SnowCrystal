@@ -1,0 +1,10 @@
+bin/
+obj/
+*.mp3
+ref/
+refs/
+**/bin/
+**/obj/
+**/__pycache__/
+*.user
+.vs/

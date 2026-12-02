@@ -1,0 +1,43 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <EnableWindowsTargeting>true</EnableWindowsTargeting>
+    <UseWPF>true</UseWPF>
+    <UseWindowsForms>true</UseWindowsForms>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <AssemblyName>SnowCrystal</AssemblyName>
+    <RootNamespace>Barfi</RootNamespace>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ApplicationIcon>Assets\snowcrystal.ico</ApplicationIcon>
+    <Version>2.0.0</Version>
+    <Product>Snow Crystal</Product>
+    <Company>Mohammadmahdi Rahmati Baher</Company>
+    <Description>Snow Crystal - desktop snow, lights and Persian rug</Description>
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <SelfContained>true</SelfContained>
+    <PublishSingleFile>true</PublishSingleFile>
+    <IncludeNativeLibrariesForSelfExtract>true</IncludeNativeLibrariesForSelfExtract>
+    <EnableCompressionInSingleFile>true</EnableCompressionInSingleFile>
+    <DebugType>embedded</DebugType>
+    <InvariantGlobalization>false</InvariantGlobalization>
+    <TreatWarningsAsErrors>false</TreatWarningsAsErrors>
+    <!-- WFAC010: WinForms-only advice; this is a WPF app (WinForms is used just for NotifyIcon/NativeWindow), so DPI awareness is declared in app.manifest. -->
+    <NoWarn>$(NoWarn);WFAC010</NoWarn>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Barfi.Core\Barfi.Core.csproj" />
+    <Resource Include="Assets\snowcrystal.ico" />
+    <Resource Include="Assets\snowcrystal.png" />
+    <Resource Include="Assets\vacuum.ico" />
+    <Resource Include="Assets\icon-plow.png" />
+    <Resource Include="Assets\icon-shovel.png" />
+    <Resource Include="Assets\vacuum.png" />
+    <Resource Include="Assets\Music\christmas-tree.mp3" Condition="Exists('Assets\Music\christmas-tree.mp3')" />
+    <Resource Include="Assets\Music\all-i-want.mp3" Condition="Exists('Assets\Music\all-i-want.mp3')" />
+    <Resource Include="Assets\Music\cover-christmas-tree.png" />
+    <Resource Include="Assets\Music\cover-all-i-want.png" />
+  </ItemGroup>
+</Project>
